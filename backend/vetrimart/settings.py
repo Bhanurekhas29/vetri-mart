@@ -204,10 +204,10 @@ JAZZMIN_SETTINGS = LiveJazzminSettings({
     'show_ui_builder': False,
     # Logo until a picture is uploaded in Brand: the square one in the menu, the wide one on the login page.
     'site_logo': 'branding/logo-square.png',
-    'login_logo': 'branding/logo-on-navy.png',
+    'login_logo': 'branding/logo-login.png',
     'site_icon': 'branding/logo-square.png',
     'site_logo_classes': 'img-circle',
-    'login_logo_dark': 'branding/logo-on-navy.png',
+    'login_logo_dark': 'branding/logo-login.png',
 
     # Forms with extra sections (variants, images, specifications) show as ONE page, sections stacked in order,
     # instead of tabs. Other choices: 'horizontal_tabs', 'vertical_tabs', 'collapsible', 'carousel'.
