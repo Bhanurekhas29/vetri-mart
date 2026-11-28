@@ -107,6 +107,12 @@ export default function ProfileScreen() {
         <Shortcut icon="help-circle-outline" label="Help" onPress={() => router.push('/help')} />
       </View>
 
+      {user.is_staff && (
+        <View style={styles.menu}>
+          <MenuItem icon="shield-checkmark-outline" label="Admin: orders, products and stock" onPress={() => router.push('/admin')} />
+        </View>
+      )}
+
       <View style={styles.menu}>
         <MenuItem icon="person-outline" label="Edit profile" onPress={() => router.push('/edit-profile')} />
         <MenuItem icon="star-outline" label="My reviews" onPress={() => router.push('/my-reviews')} />

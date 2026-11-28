@@ -57,8 +57,8 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['id', 'email', 'name', 'phone', 'photo_url', 'email_order_updates', 'email_offers', 'has_password']
-        read_only_fields = ['id', 'email', 'has_password', 'photo_url']
+        fields = ['id', 'email', 'name', 'phone', 'photo_url', 'email_order_updates', 'email_offers', 'has_password', 'is_staff']
+        read_only_fields = ['id', 'email', 'has_password', 'photo_url', 'is_staff']
 
     def get_has_password(self, user) -> bool:
         return user.has_usable_password()

@@ -5,6 +5,23 @@ The login-code email (accounts/services.py) uses the same colours. Every email i
 
 from html import escape
 
+from django.conf import settings
+
+
+def email_header_cell(width_px=480):
+    """The navy top bar of every email: the logo picture when its web address is known, otherwise the plain name.
+
+    The picture must be reachable from the internet (an email cannot carry it inside), so it is served from the backend's
+    static files. On a laptop there is no public address, so the plain name is used there.
+    """
+    url = getattr(settings, 'EMAIL_LOGO_URL', '')
+    if url:
+        return (
+            '<tr><td style="background:#0B1F4B;padding:14px 24px;">'
+            f'<img src="{escape(url)}" width="150" alt="Vetri Mart" style="display:block;border:0;height:auto;max-width:150px;"></td></tr>'
+        )
+    return '<tr><td style="background:#0B1F4B;padding:18px 24px;font-size:20px;font-weight:bold;color:#FFFFFF;">Vetri<span style="color:#F57C00;">Mart</span></td></tr>'
+
 
 def branded_email(heading, paragraphs, table=None, total=None, note=None):
     """Returns the HTML of an email.
@@ -38,7 +55,7 @@ def branded_email(heading, paragraphs, table=None, total=None, note=None):
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F8FC;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border:1px solid #E3E6F0;border-radius:12px;overflow:hidden;">
-        <tr><td style="background:#0B1F4B;padding:18px 24px;font-size:20px;font-weight:bold;color:#FFFFFF;">Vetri<span style="color:#F57C00;">Mart</span></td></tr>
+        {email_header_cell()}
         <tr><td style="padding:24px;">
           <p style="margin:0 0 14px;font-size:18px;font-weight:bold;color:#0B1F4B;">{escape(heading)}</p>
           {body}{rows}{small}

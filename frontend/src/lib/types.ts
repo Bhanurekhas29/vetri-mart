@@ -9,6 +9,7 @@ export type User = {
   email_order_updates: boolean;
   email_offers: boolean;
   has_password: boolean;
+  is_staff: boolean; // shows the Admin section on the Profile tab
 };
 
 export type AuthResponse = {

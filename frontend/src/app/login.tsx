@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { FormError } from '@/components/form-screen';
+import { LogoWithName } from '@/components/logo';
 import { TextField } from '@/components/text-field';
 import { Colors, FontSize, Spacing } from '@/constants/theme';
 import { api, getErrorMessage, getFieldErrors } from '@/lib/api';
@@ -52,9 +53,7 @@ export default function LoginScreen() {
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.brand}>
-            <Text style={styles.brandText}>
-              Vetri<Text style={styles.brandAccent}>Mart</Text>
-            </Text>
+            <LogoWithName width={210} layout="column" fontSize={30} />
           </View>
 
           <View style={styles.form}>
@@ -79,6 +78,17 @@ export default function LoginScreen() {
             <Text style={styles.or}>or</Text>
             <Button title="Login with password" variant="secondary" onPress={() => router.push('/password-login')} />
             <Button title="Continue as guest" variant="link" onPress={continueAsGuest} style={styles.guest} />
+            <Text style={styles.legal}>
+              By continuing you agree to our{' '}
+              <Text style={styles.legalLink} onPress={() => router.push('/page/terms')} accessibilityRole="link">
+                Terms and conditions
+              </Text>{' '}
+              and{' '}
+              <Text style={styles.legalLink} onPress={() => router.push('/page/privacy')} accessibilityRole="link">
+                Privacy policy
+              </Text>
+              .
+            </Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -91,8 +101,6 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.navy },
   scroll: { flexGrow: 1 },
   brand: { alignItems: 'center', paddingVertical: Spacing.xl },
-  brandText: { fontSize: 32, fontWeight: '700', color: Colors.white },
-  brandAccent: { color: Colors.orange },
   form: {
     flex: 1,
     backgroundColor: Colors.background,
@@ -100,9 +108,14 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 24,
     padding: Spacing.lg,
     minHeight: 420,
+    width: '100%',
+    maxWidth: 480, // on a wide screen (web) the form stays a centred column
+    alignSelf: 'center',
   },
-  title: { fontSize: FontSize.heading, fontWeight: '600', color: Colors.text },
-  subtitle: { fontSize: FontSize.body, color: Colors.textMuted, marginTop: Spacing.xs, marginBottom: Spacing.lg },
+  title: { fontSize: FontSize.heading, fontWeight: '600', color: Colors.text, textAlign: 'center' },
+  subtitle: { fontSize: FontSize.body, color: Colors.textMuted, marginTop: Spacing.xs, marginBottom: Spacing.lg, textAlign: 'center' },
+  legal: { marginTop: Spacing.lg, fontSize: FontSize.caption + 1, lineHeight: 18, color: Colors.textMuted, textAlign: 'center' },
+  legalLink: { color: Colors.navy, fontWeight: '600', textDecorationLine: 'underline' },
   or: { textAlign: 'center', color: Colors.textMuted, marginVertical: Spacing.md },
   guest: { marginTop: Spacing.md },
 });

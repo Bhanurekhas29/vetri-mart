@@ -159,6 +159,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']  # our own files: the logo for the admin and the emails
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # `manage.py collectstatic` gathers the admin's CSS and scripts here for the host
 
 # Pictures uploaded in the admin panel are saved here and served to the app at /media/.
@@ -170,9 +171,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-# Emails use the SMTP details saved in the admin panel (Authentication and Authorization > Email settings).
-# Until those are filled in and switched on, emails (including OTP codes) are printed in the Django terminal.
-EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'siteconfig.email_backend.DatabaseEmailBackend')
+# The logo shown at the top of emails. An email cannot carry the picture, so it needs a public web address.
+# Set EMAIL_LOGO_URL to override; online it is built from RENDER_EXTERNAL_HOSTNAME. Empty (laptop) = the plain name is shown.
+EMAIL_LOGO_URL = os.environ.get('EMAIL_LOGO_URL') or (
+    f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}/static/branding/logo-on-navy.png" if os.environ.get('RENDER_EXTERNAL_HOSTNAME') else ''
+)  # Render sets RENDER_EXTERNAL_HOSTNAME by itself
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Vetri Mart <noreply@vetrimart.local>')
 
 # Lets the admin theme show the logo uploaded in Brand (see siteconfig/storage.py).
@@ -199,6 +202,12 @@ JAZZMIN_SETTINGS = LiveJazzminSettings({
     'welcome_sign': 'Welcome to Vetri Mart Admin',
     'copyright': 'Vetri Mart',
     'show_ui_builder': False,
+    # Logo until a picture is uploaded in Brand: the square one in the menu, the wide one on the login page.
+    'site_logo': 'branding/logo-square.png',
+    'login_logo': 'branding/logo-on-navy.png',
+    'site_icon': 'branding/logo-square.png',
+    'site_logo_classes': 'img-circle',
+    'login_logo_dark': 'branding/logo-on-navy.png',
 
     # Forms with extra sections (variants, images, specifications) show as ONE page, sections stacked in order,
     # instead of tabs. Other choices: 'horizontal_tabs', 'vertical_tabs', 'collapsible', 'carousel'.

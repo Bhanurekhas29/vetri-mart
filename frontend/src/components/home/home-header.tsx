@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LogoWithName } from '@/components/logo';
 import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
 import { useCart } from '@/lib/cart';
 import { useUnreadCount } from '@/lib/notifications';
@@ -36,9 +37,7 @@ export function HomeHeader() {
   return (
     <View style={[styles.container, { paddingTop: insets.top + Spacing.sm }]}>
       <View style={styles.topRow}>
-        <Text style={styles.wordmark} accessibilityRole="header">
-          Vetri<Text style={styles.wordmarkAccent}>Mart</Text>
-        </Text>
+        <LogoWithName width={64} />
         <View style={styles.icons}>
           <IconButton icon="notifications-outline" label="Notifications" count={unread} onPress={() => router.push('/notifications')} />
           <IconButton icon="cart-outline" label="Cart" count={count} onPress={() => router.push('/cart')} />
@@ -60,8 +59,6 @@ export function HomeHeader() {
 const styles = StyleSheet.create({
   container: { backgroundColor: Colors.navy, paddingHorizontal: Spacing.md, paddingBottom: Spacing.md },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.sm },
-  wordmark: { fontSize: 22, fontWeight: '700', color: Colors.white },
-  wordmarkAccent: { color: Colors.orange },
   icons: { flexDirection: 'row', alignItems: 'center' },
   iconButton: { marginLeft: Spacing.md, padding: 2 },
   badge: {

@@ -66,6 +66,10 @@ function RootNavigator() {
       <Stack.Screen name="product/[slug]" options={{ title: 'Product' }} />
       <Stack.Screen name="collection/[slug]" options={{ title: 'Collection' }} />
       <Stack.Screen name="reviews/[slug]" options={{ title: 'Reviews' }} />
+      <Stack.Screen name="admin/index" options={{ title: 'Admin' }} />
+      <Stack.Screen name="admin/orders" options={{ title: 'Orders' }} />
+      <Stack.Screen name="admin/order/[id]" options={{ title: 'Order' }} />
+      <Stack.Screen name="admin/products" options={{ title: 'Products and stock' }} />
     </Stack>
   );
 }

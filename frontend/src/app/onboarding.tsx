@@ -8,6 +8,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, useWindowDime
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { LogoWithName } from '@/components/logo';
 import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
 import { api } from '@/lib/api';
 import type { OnboardingSlide } from '@/lib/types';
@@ -50,6 +51,9 @@ export default function OnboardingScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.skipRow}>
+        <View style={styles.logoChip}>
+          <LogoWithName width={60} fontSize={16} />
+        </View>
         <Pressable onPress={goToLogin} hitSlop={12}>
           <Text style={styles.skip}>Skip</Text>
         </Pressable>
@@ -100,7 +104,8 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.background },
-  skipRow: { alignItems: 'flex-end', paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm },
+  skipRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm },
+  logoChip: { backgroundColor: Colors.navy, borderRadius: Radius.md, paddingHorizontal: Spacing.sm, paddingVertical: Spacing.xs },
   skip: { fontSize: FontSize.body, color: Colors.textMuted },
   slide: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.xl },
   image: { width: 220, height: 220, marginBottom: Spacing.lg },

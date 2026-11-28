@@ -10,6 +10,8 @@ from django.utils import timezone
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from siteconfig.email_layout import email_header_cell
+
 from .exceptions import ApiError
 from .models import OTPCode, User
 
@@ -36,7 +38,7 @@ def otp_email_content(code, purpose):
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F8FC;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:420px;background:#FFFFFF;border:1px solid #E3E6F0;border-radius:12px;overflow:hidden;">
-        <tr><td style="background:#0B1F4B;padding:18px 24px;font-size:20px;font-weight:bold;color:#FFFFFF;">Vetri<span style="color:#F57C00;">Mart</span></td></tr>
+        {email_header_cell()}
         <tr><td style="padding:24px;">
           <p style="margin:0 0 6px;font-size:16px;font-weight:bold;">{'Reset your password' if reset else 'Your login code'}</p>
           <p style="margin:0 0 18px;font-size:14px;color:#6B7280;">{intro}</p>
