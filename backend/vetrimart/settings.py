@@ -176,7 +176,12 @@ MEDIA_ROOT = BASE_DIR / 'media'
 EMAIL_LOGO_URL = os.environ.get('EMAIL_LOGO_URL') or (
     f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}/static/branding/logo-on-navy.png" if os.environ.get('RENDER_EXTERNAL_HOSTNAME') else ''
 )  # Render sets RENDER_EXTERNAL_HOSTNAME by itself
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Vetri Mart <noreply@vetrimart.local>')
+
+# Emails use the SMTP details saved in the admin panel (Authentication and Authorization > Email settings).
+# Until those are filled in and switched on, emails (including OTP codes) are printed in the Django terminal.
+# On a host with BREVO_API_KEY (Render) they go out through Brevo's web API instead.
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'siteconfig.email_backend.DatabaseEmailBackend')
+DEFAULT_FROM_EMAIL =os.environ.get('DEFAULT_FROM_EMAIL', 'Vetri Mart <noreply@vetrimart.local>')
 
 # Lets the admin theme show the logo uploaded in Brand (see siteconfig/storage.py).
 #
